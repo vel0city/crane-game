@@ -245,12 +245,15 @@ export class Simulation {
       this.hub, prize.body, true,
     );
     this.#setGroups(prize, HELD_PRIZE);
-    const secure = offset <= GRIP.safeOffset && touching >= 2;
+    const { grip = 1 } = prize.type;
+    const safeOffset = Math.min(GRIP.safeOffset * grip, GRIP.maxOffset * 0.9);
+    const longestHold = Math.max(GRIP.longestHold * grip, GRIP.shortestHold);
+    const secure = offset <= safeOffset && touching >= 2;
     const looseness = clamp(
-      (offset - GRIP.safeOffset) / (GRIP.maxOffset - GRIP.safeOffset), 0, 1);
+      (offset - safeOffset) / (GRIP.maxOffset - safeOffset), 0, 1);
     const slipAfter = secure
       ? Infinity
-      : GRIP.longestHold + (GRIP.shortestHold - GRIP.longestHold) * looseness;
+      : longestHold + (GRIP.shortestHold - longestHold) * looseness;
     this.held = { prize, joint, slipAfter, time: 0 };
     this.events.push({ type: 'grab', trophyId: prize.type.id });
   }
