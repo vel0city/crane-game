@@ -1,5 +1,6 @@
 import RAPIER from '@dimforge/rapier3d-compat';
 import { PRIZES } from './content/prizes.js';
+import './content/sound.js';
 import { createInput } from './input.js';
 import { STEP, Simulation } from './sim/Simulation.js';
 import './trophies/winReveal.js';

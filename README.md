@@ -28,6 +28,7 @@ Open the address it prints. The "Network" address works for other people on the 
 | Move the claw | Arrow keys or WASD | Arrow buttons |
 | Drop | Space | Drop |
 | Switch between front and side view | C | View |
+| Mute or unmute | M | Speaker button |
 
 The pink ring shows what is under the claw. Line it up with the middle of a prize:
 a centred grab holds, and an off-centre one can slip on the way to the chute.
@@ -39,6 +40,8 @@ a centred grab holds, and an off-centre one can slip on the way to the chute.
 | The trophies | `src/trophies/models.js` ([how they work](src/trophies/README.md)) |
 | Which prizes are in the machine | `src/content/prizes.js` (the format is described at the top) |
 | The scenery around the cabinet | `src/content/scenery.js` |
+| Music, claw sounds and the mute button | `src/content/sound.js` |
+| The Christmas look and sound itself | `src/festive/` (see its [README](src/festive/README.md)) |
 | Cabinet size, claw speed, grip, number of prizes | `src/config.js` |
 
 `src/sim/` holds the rules and physics and has no graphics in it. `src/view/` draws them.

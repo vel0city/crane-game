@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Christmas scenery and sound preview</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body { margin: 0; overflow: hidden; background: #0a1830; color: #fff6e4; font: 600 15px/1.4 "Trebuchet MS", system-ui, sans-serif; }
+      #stage canvas { display: block; }
+      #controls { position: fixed; inset: auto 0 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; padding: 16px; }
+      #controls button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: #f7e3b5; color: #4a0a10; font: inherit; cursor: pointer; }
+      #controls button:hover { background: #fff6e4; }
+      #controls button:active { transform: translateY(1px); }
+      :focus-visible { outline: 3px solid #35d07f; outline-offset: 2px; }
+      #music { position: fixed; top: 16px; left: 16px; margin: 0; text-shadow: 0 1px 4px #0a1830; }
+      #music span { display: block; font-size: 18px; }
+    </style>
+  </head>
+  <body>
+    <div id="stage"></div>
+    <p id="music">Click anywhere for music<span id="now-playing"></span></p>
+    <div id="controls">
+      <button data-sound="coin">Coin</button>
+      <button data-sound="move">Move</button>
+      <button data-sound="drop">Drop</button>
+      <button data-sound="grab">Grab</button>
+      <button data-sound="lift">Lift</button>
+      <button data-sound="slip">Slip</button>
+      <button data-sound="release">Release</button>
+      <button data-sound="win">Win</button>
+      <button data-sound="lose">Lose</button>
+      <button data-sound="nextTrack">Next song</button>
+    </div>
+    <script type="module" src="/src/festive/demo.js"></script>
+  </body>
+</html>

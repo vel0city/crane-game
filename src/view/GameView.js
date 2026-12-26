@@ -6,7 +6,7 @@ import { createScenery } from '../content/scenery.js';
 import { createCabinet } from './cabinet.js';
 import { createClaw } from './claw.js';
 
-const TARGET = new THREE.Vector3(0, 2.75, 0);
+const TARGET = new THREE.Vector3(0, 3.4, 0);
 // Direction from the cabinet to the camera for each view.
 const VIEWS = [new THREE.Vector3(0, 0.3, 1), new THREE.Vector3(1, 0.3, 0.001)];
 
@@ -21,20 +21,12 @@ export class GameView {
     this.scene = new THREE.Scene();
     const pmrem = new THREE.PMREMGenerator(this.renderer);
     this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    this.scene.environmentIntensity = 0.45;
+    this.scene.environmentIntensity = 0.14;
     pmrem.dispose();
-
-    const sun = new THREE.DirectionalLight(0xfff1dc, 2.2);
-    sun.position.set(2.5, 11, 6);
-    sun.target.position.set(0, 1.5, 0);
-    sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048);
-    Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 20 });
-    sun.shadow.normalBias = 0.03;
-    this.scene.add(sun, sun.target);
 
     this.claw = createClaw();
     this.scene.add(createCabinet(), this.claw.group);
+    // The scenery also brings the lights.
     this.scenery = createScenery({ scene: this.scene, cabinet: CABINET });
 
     this.models = new Map(); // simulation prize -> its model
@@ -60,9 +52,9 @@ export class GameView {
     this.renderer.setSize(innerWidth, innerHeight, false);
     this.camera.aspect = innerWidth / innerHeight;
     this.camera.updateProjectionMatrix();
-    // Far enough back that the whole cabinet fits, on wide and tall screens.
+    // Far enough back that the whole cabinet and its sign fit, on wide and tall screens.
     const half = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
-    this.distance = CABINET.depth / 2 + Math.max(3.2 / half, 2.45 / (half * this.camera.aspect));
+    this.distance = CABINET.depth / 2 + Math.max(3.9 / half, 2.45 / (half * this.camera.aspect));
   }
 
   /** Call right before each simulation step. */
