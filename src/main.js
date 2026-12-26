@@ -1,6 +1,7 @@
 import RAPIER from '@dimforge/rapier3d-compat';
 import { PRIZES } from './content/prizes.js';
 import './content/sound.js';
+import { createDifficulty } from './difficulty.js';
 import { createInput } from './input.js';
 import { STEP, Simulation } from './sim/Simulation.js';
 import './trophies/winReveal.js';
@@ -10,6 +11,7 @@ await RAPIER.init();
 
 const $ = (id) => document.getElementById(id);
 const sim = new Simulation(RAPIER, PRIZES, { seed: Date.now() });
+const difficulty = createDifficulty($('difficulty'));
 const view = new GameView($('game'), sim);
 
 // LAN party mode sets window.craneParty. Without it the game is solo.
@@ -61,6 +63,8 @@ function handle({ type, ...detail }) {
 let last = performance.now();
 let owed = 0;
 function frame(now) {
+  // A change made during a grab waits until it is over.
+  if (sim.phase === 'ready') sim.difficulty = difficulty.current();
   const dt = Math.min((now - last) / 1000, 0.1); // a hidden tab doesn't catch up
   last = now;
   owed += dt;

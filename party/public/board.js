@@ -85,7 +85,7 @@ for (const button of document.querySelectorAll('[data-do]')) button.onclick = ()
 form.addEventListener('submit', (event) => event.preventDefault());
 form.addEventListener('change', ({ target }) => {
   if (!target.reportValidity()) return;
-  command('settings', { [target.name]: target.name === 'mode' ? target.value : Number(target.value) });
+  command('settings', { [target.name]: target.type === 'number' ? Number(target.value) : target.value });
 });
 
 // Clearing cannot be undone, so it takes a second click.

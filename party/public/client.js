@@ -70,9 +70,9 @@
   });
   window.addEventListener('crane:attempt', () => report('attempt'));
 
-  function setCanPlay(canPlay) {
-    if (window.craneParty?.canPlay === canPlay) return;
-    window.craneParty = { canPlay };
+  function setGame(canPlay, difficulty) {
+    if (window.craneParty?.canPlay === canPlay && window.craneParty.difficulty === difficulty) return;
+    window.craneParty = { canPlay, difficulty };
     window.dispatchEvent(new CustomEvent('crane:party', { detail: window.craneParty }));
   }
 
@@ -144,7 +144,7 @@
   function render() {
     if (!state) return;
     const active = Boolean(me) && state.phase === 'playing' && (state.settings.mode === 'round' || state.current === me.id);
-    setCanPlay(state.phase === 'lobby' || active);
+    setGame(state.phase === 'lobby' || active, state.settings.difficulty);
     $('#status').textContent = statusText(active);
     $('#time').hidden = deadline === null;
     $('form').hidden = Boolean(me);

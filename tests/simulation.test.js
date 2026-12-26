@@ -55,7 +55,7 @@ describe('crane game simulation', () => {
   });
 
   it.each(PRIZES.map((p) => [p.name, p]))('can win a lone %s', (_, type) => {
-    const sim = new Simulation(RAPIER, [type], { count: 1, seed: 3 });
+    const sim = new Simulation(RAPIER, [type], { count: 1, seed: 3, difficulty: 'easy' });
     const events = play(sim, () => sim.prizes[0].body.translation());
     const names = events.map((e) => e.type);
     expect(names).toContain('grab');
@@ -73,11 +73,11 @@ describe('crane game simulation', () => {
     expect(events.map((e) => e.type)).toContain('attempt');
   });
 
-  it('lets a well-aimed player win most of the time, and restocks', () => {
+  it('easy mode lets a well-aimed player win most of the time, and restocks', () => {
     let wins = 0;
     const rounds = 24;
     for (let seed = 1; seed <= 4; seed++) {
-      const sim = new Simulation(RAPIER, PRIZES, { seed });
+      const sim = new Simulation(RAPIER, PRIZES, { seed, difficulty: 'easy' });
       for (let i = 0; i < rounds / 4; i++) {
         const target = topPrize(sim);
         const events = play(sim, () => target.body.translation());
@@ -88,5 +88,44 @@ describe('crane game simulation', () => {
     }
     console.log(`well-aimed grabs won: ${wins}/${rounds}`);
     expect(wins / rounds).toBeGreaterThan(0.6);
+  }, 60000);
+
+  it('swings the claw on the way back in hard mode only', () => {
+    const widest = (difficulty) => {
+      const sim = new Simulation(RAPIER, PRIZES, { count: 1, difficulty });
+      let most = 0;
+      sim.step({ drop: true });
+      for (let i = 0; i < 1500 && sim.phase !== 'ready'; i++) {
+        sim.step();
+        if (sim.phase === 'returning') {
+          most = Math.max(most, Math.hypot(sim.claw.swingX, sim.claw.swingZ));
+        }
+      }
+      for (let i = 0; i < 60; i++) sim.step();
+      expect(sim.claw.swingX).toBeCloseTo(0); // hangs straight again to aim
+      return most;
+    };
+    expect(widest('hard')).toBeGreaterThan(0.03);
+    expect(widest('easy')).toBe(0);
+  });
+
+  it('hard mode drops valuable prizes more often, whatever the aim', () => {
+    const winRate = (points) => {
+      const type = PRIZES.find((p) => p.points === points);
+      const rounds = 40;
+      let wins = 0;
+      for (let seed = 1; seed <= rounds; seed++) {
+        const sim = new Simulation(RAPIER, [type], { count: 1, seed, difficulty: 'hard' });
+        const events = play(sim, () => sim.prizes[0].body.translation());
+        if (events.some((e) => e.type === 'win')) wins++;
+      }
+      return wins / rounds;
+    };
+    const cheap = winRate(100);
+    const dear = winRate(1000);
+    console.log(`hard mode, perfect aim: ${cheap} for 100 points, ${dear} for 1000`);
+    expect(cheap).toBeLessThan(1);
+    expect(cheap).toBeGreaterThan(dear + 0.15);
+    expect(dear).toBeGreaterThan(0);
   }, 60000);
 });

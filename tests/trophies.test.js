@@ -23,6 +23,12 @@ it('has unique ids', () => {
   expect(new Set(TROPHIES.map((t) => t.id)).size).toBe(TROPHIES.length);
 });
 
+it('makes prizes worth more points heavier', () => {
+  for (const a of TROPHIES) {
+    for (const b of TROPHIES) if (a.points > b.points) expect(a.mass).toBeGreaterThan(b.mass);
+  }
+});
+
 describe.each(TROPHIES.map((t) => [t.id, t]))('%s', (_, trophy) => {
   it('fits the claw and the chute', () => {
     const longest = Math.max(...trophy.size);

@@ -72,15 +72,20 @@ export class GameView {
     const lerp = THREE.MathUtils.lerp;
     const now = this.sim.claw;
     const old = this.clawBefore;
+    const aiming = this.sim.phase === 'ready' || this.sim.phase === 'dropping';
+    const aid = aiming ? (this.sim.difficulty === 'easy' ? 'ring' : 'light') : null;
     this.claw.update(
       {
         x: lerp(old.x, now.x, blend),
         y: lerp(old.y, now.y, blend),
         z: lerp(old.z, now.z, blend),
+        swingX: lerp(old.swingX, now.swingX, blend),
+        swingZ: lerp(old.swingZ, now.swingZ, blend),
         angles: now.angles.map((a, i) => lerp(old.angles[i], a, blend)),
       },
       this.sim.aimHeight(),
-      this.sim.phase === 'ready' || this.sim.phase === 'dropping',
+      aid,
+      dt,
     );
     this.#drawPrizes(blend, elapsed);
     this.scenery.update(dt, elapsed);

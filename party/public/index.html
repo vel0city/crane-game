@@ -61,6 +61,7 @@
         </div>
         <form>
           <label>Game <select name="mode"><option value="round">Timed round, all at once</option><option value="turns">Turns, one at a time</option></select></label>
+          <label>Claw <select name="difficulty"><option value="hard">Hard</option><option value="easy">Easy</option></select></label>
           <label data-mode="round">Seconds <input name="roundSeconds" type="number" min="10" max="3600" required></label>
           <label data-mode="turns">Seconds per turn <input name="turnSeconds" type="number" min="10" max="600" required></label>
           <label data-mode="turns">Grabs per turn <input name="attempts" type="number" min="1" max="20" required></label>

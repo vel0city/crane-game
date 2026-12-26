@@ -392,7 +392,7 @@ export const MODELS = [
     id: 'cable-wreath', name: 'The Cable Management Award',
     tagline: 'Festive. Tangled. Load-bearing.',
     grabTip: 'Aim for the hole in the middle.',
-    difficulty: 1, mass: 0.6, friction: 0.9, restitution: 0.1,
+    difficulty: 1, mass: 0.5, friction: 0.9, restitution: 0.1,
     build: cableWreath,
     colliders: [
       ...range(10, (i) => {
@@ -435,7 +435,7 @@ export const MODELS = [
     id: 'senior-duck', name: 'Senior Rubber Duck',
     tagline: 'Listened to your bug. Is not impressed.',
     grabTip: 'Round and slippery. Aim for the hat.',
-    difficulty: 3, mass: 0.45, friction: 0.25, restitution: 0.45,
+    difficulty: 3, mass: 1.3, friction: 0.25, restitution: 0.45,
     build: duck,
     colliders: [
       sphere(0.195, [-0.055, 0, 0.08]),
@@ -452,7 +452,7 @@ export const MODELS = [
     id: 'rage-quit-ginger', name: 'Rage Quit Gingerbread',
     tagline: 'It was lag. It was definitely lag.',
     grabTip: 'Flat and wriggly. Aim for the WASD keys.',
-    difficulty: 3, mass: 0.3, friction: 0.7, restitution: 0.05,
+    difficulty: 3, mass: 1.4, friction: 0.7, restitution: 0.05,
     build: rageQuitGinger,
     colliders: [
       cylinder(0.16, 0.038, [0, 0.24, 0], [PI / 2, 0, 0]),
@@ -470,7 +470,7 @@ export const MODELS = [
     id: 'blue-screen', name: 'Blue Screen of Deck the Halls',
     tagline: 'Have you tried turning Christmas off and on again?',
     grabTip: 'Wide and heavy. Aim for the middle of the snow.',
-    difficulty: 3, mass: 3.2, friction: 0.55, restitution: 0.05,
+    difficulty: 3, mass: 1.7, friction: 0.55, restitution: 0.05,
     build: blueScreen,
     colliders: [
       box([0.31, 0.26, 0.105], [0, 0.32, 0]),
@@ -497,7 +497,7 @@ export const MODELS = [
     id: 'cup-404', name: 'The 404 Cup',
     tagline: 'First place in a tournament nobody can find.',
     grabTip: 'Top-heavy and polished. Good luck.',
-    difficulty: 5, mass: 2.1, friction: 0.2, restitution: 0.1,
+    difficulty: 5, mass: 3.8, friction: 0.2, restitution: 0.1,
     build: cup404,
     colliders: [
       box([0.22, 0.07, 0.168], [0, -0.07, 0]),
