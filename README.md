@@ -1,6 +1,61 @@
 # Crane Game
 
-A Christmas-themed 3D crane game for a holiday LAN party. It runs in the browser.
+A Christmas-themed 3D crane game for a holiday LAN party. It runs in the browser:
+steer the claw, drop it on a prize, and carry the prize to the chute.
+
+## Run it
+
+You need [Node.js](https://nodejs.org) 22 or newer.
+
+```sh
+npm install
+npm run dev
+```
+
+Open the address it prints. The "Network" address works for other people on the same network.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Runs the game and reloads as you edit |
+| `npm run build` | Builds the finished game into `dist/` |
+| `npm run preview` | Serves the built game |
+| `npm test` | Plays grabs without graphics and checks the results |
+
+## Play
+
+| Action | Keyboard | Touch |
+| --- | --- | --- |
+| Move the claw | Arrow keys or WASD | Arrow buttons |
+| Drop | Space | Drop |
+| Switch between front and side view | C | View |
+
+The pink ring shows what is under the claw. Line it up with the middle of a prize:
+a centred grab holds, and an off-centre one can slip on the way to the chute.
+
+## Change things
+
+| To change | Edit |
+| --- | --- |
+| The prizes | `src/content/prizes.js` (the format is described at the top) |
+| The scenery around the cabinet | `src/content/scenery.js` |
+| Cabinet size, claw speed, grip, number of prizes | `src/config.js` |
+
+`src/sim/` holds the rules and physics and has no graphics in it. `src/view/` draws them.
+
+### Events for add-ons
+
+The game fires these on `window`, with the listed fields in `event.detail`:
+
+| Event | Detail | When |
+| --- | --- | --- |
+| `crane:move` | `moving` | The claw starts or stops moving sideways |
+| `crane:phase` | `phase` | `ready`, `dropping`, `closing`, `lifting`, `returning` or `releasing` begins |
+| `crane:grab` | `trophyId` | A prize is picked up |
+| `crane:slip` | `trophyId` | A prize falls out of the claw |
+| `crane:win` | `trophyId`, `trophyName`, `points` | A prize lands in the chute |
+| `crane:attempt` | none | A try is over, win or miss |
+
+If `window.craneParty` is set, new drops are ignored while `window.craneParty.canPlay` is false.
 
 ## LAN party
 

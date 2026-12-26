@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Crane Game</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="game" aria-label="Crane game cabinet"></canvas>
+    <div id="hud">
+      <p>Prizes <b id="prizes">0</b></p>
+      <p>Points <b id="points">0</b></p>
+      <p>Tries <b id="tries">0</b></p>
+    </div>
+    <p id="message" role="status"></p>
+    <div id="controls">
+      <div id="pad" aria-label="Move the claw">
+        <button data-move="up" aria-label="Move back">▲</button>
+        <button data-move="left" aria-label="Move left">◀</button>
+        <button data-move="right" aria-label="Move right">▶</button>
+        <button data-move="down" aria-label="Move forward">▼</button>
+      </div>
+      <p id="help">Arrows or WASD to move · Space to drop · C to change view</p>
+      <div id="actions">
+        <button id="view">View</button>
+        <button id="drop">Drop</button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
