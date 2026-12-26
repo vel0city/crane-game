@@ -90,7 +90,7 @@ export class GameView {
       this.sim.aimHeight(),
       this.sim.phase === 'ready' || this.sim.phase === 'dropping',
     );
-    this.#drawPrizes(blend);
+    this.#drawPrizes(blend, elapsed);
     this.scenery.update(dt, elapsed);
 
     this.direction.lerp(VIEWS[this.viewIndex], 1 - Math.exp(-dt * 7)).normalize();
@@ -99,15 +99,11 @@ export class GameView {
     this.renderer.render(this.scene, this.camera);
   }
 
-  #drawPrizes(blend) {
+  #drawPrizes(blend, elapsed) {
     const { prizes } = this.sim;
     for (const [prize, model] of this.models) {
       if (prizes.includes(prize)) continue;
-      this.scene.remove(model);
-      model.traverse((o) => {
-        o.geometry?.dispose();
-        [o.material].flat().forEach((m) => m?.dispose());
-      });
+      this.scene.remove(model); // copies share geometry and materials, so keep those
       this.models.delete(prize);
     }
     for (const prize of prizes) {
@@ -118,6 +114,7 @@ export class GameView {
         this.models.set(prize, model);
         this.scene.add(model);
       }
+      model.userData.tick?.(elapsed); // blinking lights, spinning fans
       model.position.copy(prize.body.translation());
       model.quaternion.copy(prize.body.rotation());
       const old = this.before.get(prize);

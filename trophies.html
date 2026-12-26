@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crane trophies</title>
+<meta name="claude:search" content="A 3D gallery of eight funny Christmas and LAN party trophies for a crane game. Turn each model around, compare weight, grip and grab difficulty, show the physics shapes and play the win reveal. Cranberry red page with a shelf of thumbnails. Also a prize showcase or model viewer.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="./src/trophies/preview.css">
+</head>
+<body>
+<main>
+  <section class="view" aria-label="Trophy viewer">
+    <h1>Crane trophies</h1>
+    <canvas id="view" tabindex="0" aria-label="3D trophy. Drag or use the left and right arrow keys to turn it."></canvas>
+  </section>
+  <section class="info" aria-live="polite">
+    <h2 id="name"></h2>
+    <p id="tagline"></p>
+    <dl id="stats"></dl>
+    <p id="tip"></p>
+    <button type="button" id="reveal">Play the win reveal</button>
+    <label class="toggle"><input type="checkbox" id="shapes"> Show grab shapes</label>
+    <p class="note">Weights and difficulty are first guesses, to be tuned by playing.</p>
+  </section>
+</main>
+<nav id="shelf" aria-label="All trophies"></nav>
+<script type="module" src="./src/trophies/preview.js"></script>
+</body>
+</html>

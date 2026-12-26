@@ -36,7 +36,8 @@ a centred grab holds, and an off-centre one can slip on the way to the chute.
 
 | To change | Edit |
 | --- | --- |
-| The prizes | `src/content/prizes.js` (the format is described at the top) |
+| The trophies | `src/trophies/models.js` ([how they work](src/trophies/README.md)) |
+| Which prizes are in the machine | `src/content/prizes.js` (the format is described at the top) |
 | The scenery around the cabinet | `src/content/scenery.js` |
 | Cabinet size, claw speed, grip, number of prizes | `src/config.js` |
 
