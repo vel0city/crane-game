@@ -21,13 +21,13 @@ test('timed round: only wins during the round score, with a short grace at the e
   assert.equal(party.win(ann.token, duck), false, 'practice');
   party.start();
   assert.equal(party.win(ann.token, duck), false, 'countdown');
-  wait(5);
+  wait(10);
   assert.equal(party.win(ann.token, duck), true);
   assert.equal(party.win(bo.token, { trophyId: 'x' }), true);
   wait(60);
   assert.equal(party.phase, 'finished');
   assert.equal(party.win(bo.token, duck), true, 'claw was already closing');
-  wait(9);
+  wait(11);
   assert.equal(party.win(bo.token, duck), false);
   assert.deepEqual(party.view().players.map((p) => [p.name, p.score]), [['Bo', 3], ['Ann', 2]]);
 });
@@ -35,7 +35,7 @@ test('timed round: only wins during the round score, with a short grace at the e
 test('turns: grabs used up or time out pass the turn on, and only the current player scores', () => {
   const { party, players: [ann, bo], wait } = setup({ mode: 'turns', attempts: 2, turnSeconds: 30, laps: 1 });
   party.start();
-  wait(5);
+  wait(10);
   assert.equal(party.current, ann.id);
   assert.equal(party.win(bo.token, duck), false);
   party.attempt(bo.token);
@@ -51,7 +51,7 @@ test('turns: a player who left is skipped, and removing the current player moves
   const { party, players: [ann, bo, cy], wait } = setup({ mode: 'turns' }, ['Ann', 'Bo', 'Cy']);
   bo.connections = 0;
   party.start();
-  wait(5);
+  wait(10);
   party.remove(ann.id);
   assert.equal(party.current, cy.id);
 });
@@ -59,7 +59,7 @@ test('turns: a player who left is skipped, and removing the current player moves
 test('a resent win counts once', () => {
   const { party, players: [ann], wait } = setup({ mode: 'round' });
   party.start();
-  wait(5);
+  wait(10);
   party.win(ann.token, { ...duck, id: 'a' });
   party.win(ann.token, { ...duck, id: 'a' });
   assert.equal(ann.score, 2);
@@ -68,7 +68,7 @@ test('a resent win counts once', () => {
 test('a new game clears the game score and keeps the total', () => {
   const { party, players: [ann], wait } = setup({ mode: 'round' });
   party.start();
-  wait(5);
+  wait(10);
   party.win(ann.token, duck);
   party.stop();
   party.start();
@@ -87,7 +87,7 @@ test('bad input is refused', () => {
 test('scores survive a restart, and the public view holds no tokens', () => {
   const { party, players: [ann], wait } = setup({ mode: 'round' });
   party.start();
-  wait(5);
+  wait(10);
   party.win(ann.token, duck);
   const again = new Party({ saved: JSON.parse(JSON.stringify(party.toSave())) });
   assert.equal(again.byToken(ann.token).total, 2);

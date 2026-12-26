@@ -84,6 +84,8 @@
     <style>
       :host { position: fixed; top: 12px; right: 12px; z-index: 1000; width: 230px;
         font: 15px/1.35 system-ui, sans-serif; color: #fff; }
+      /* On a phone, sit below the game's own score. */
+      @media (max-width: 560px) { :host { top: 68px; width: 190px; } }
       section { background: #10231cf0; border-radius: 10px; padding: 12px 14px; }
       [hidden] { display: none !important; }
       #status { font-weight: 650; overflow-wrap: anywhere; }

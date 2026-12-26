@@ -2,9 +2,10 @@
 // tick() regularly, and tests pass in their own clock.
 import { randomBytes } from 'node:crypto';
 
-const COUNTDOWN_MS = 5_000;
-// A trophy already in the claw when time runs out still counts if it lands this soon after.
-const GRACE_MS = 8_000;
+// Longer than one whole grab, which takes up to 8 seconds from drop to chute.
+// The countdown lasts this long so that no practice grab lands in the game, and
+// a grab under way when time runs out still counts if it lands this soon after.
+const GRAB_MS = 10_000;
 const MAX_PLAYERS = 64;
 
 const DEFAULTS = { mode: 'round', roundSeconds: 180, turnSeconds: 60, attempts: 3, laps: 1 };
@@ -133,7 +134,7 @@ export class Party {
       for (let lap = 0; lap < this.settings.laps; lap++) this.queue.push(...ids);
     }
     this.phase = 'countdown';
-    this.endsAt = this.now() + COUNTDOWN_MS;
+    this.endsAt = this.now() + GRAB_MS;
   }
 
   stop() {
@@ -202,7 +203,7 @@ export class Party {
   }
 
   giveGrace(players) {
-    for (const p of players) p.graceUntil = this.now() + GRACE_MS;
+    for (const p of players) p.graceUntil = this.now() + GRAB_MS;
   }
 
   // ---- views ----

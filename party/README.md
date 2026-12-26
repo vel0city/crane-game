@@ -9,12 +9,12 @@ If the game has not been built, players get a stand-in page with a "Grab a troph
 ## How a party runs
 
 1. Players open the players' address, type a name, and can practice. Practice does not score.
-2. The host opens the host address, picks a kind of game, and presses Start.
+2. The host opens the host address, picks a kind of game, and presses Start. A 10-second countdown lets practice grabs finish.
    - **Timed round:** everyone plays at once, each on their own crane, for 3 minutes.
    - **Turns:** one player at a time, 3 grabs or 60 seconds each. A player who has closed the page is skipped.
 3. The highest score wins. "Tonight" adds up all the games.
 
-A trophy that lands up to 8 seconds after time runs out still counts. Scores are saved in `party/data/party.json`. After a restart the scores are back, but a running game has to be started again.
+A trophy that lands up to 10 seconds after time runs out still counts. Scores are saved in `party/data/party.json`. After a restart the scores are back, but a running game has to be started again.
 
 Each browser reports its own wins, so a player who opens the developer tools can cheat.
 
