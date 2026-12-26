@@ -64,9 +64,9 @@ function frame(now) {
   const dt = Math.min((now - last) / 1000, 0.1); // a hidden tab doesn't catch up
   last = now;
   owed += dt;
+  const { right, forward } = input.read();
   while (owed >= STEP) {
     owed -= STEP;
-    const { right, forward } = input.read();
     view.remember();
     sim.step({ ...view.toCabinet(right, forward), drop: dropRequested });
     dropRequested = false;

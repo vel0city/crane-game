@@ -23,12 +23,16 @@ Open the address it prints. The "Network" address works for other people on the 
 
 ## Play
 
-| Action | Keyboard | Touch |
-| --- | --- | --- |
-| Move the claw | Arrow keys or WASD | Arrow buttons |
-| Drop | Space | Drop |
-| Switch between front and side view | C | View |
-| Mute or unmute | M | Speaker button |
+| Action | Keyboard | Touch | Xbox controller | Other joysticks |
+| --- | --- | --- | --- | --- |
+| Move the claw | Arrow keys or WASD | Arrow buttons | Either stick or the D-pad | Stick or hat |
+| Drop | Space | Drop | A or right trigger | Button 1 (trigger) |
+| Switch between front and side view | C | View | Y | Button 2 |
+| Mute or unmute | M | Speaker button | Menu | |
+
+Plug in or pair a controller and press any button to wake it up. The help line at the bottom
+then shows its buttons. PlayStation, Switch and most other controllers use the same places as
+the Xbox one. The further you push the stick, the faster the claw moves.
 
 The pink ring shows what is under the claw. Line it up with the middle of a prize:
 a centred grab holds, and an off-centre one can slip on the way to the chute.
@@ -42,6 +46,7 @@ a centred grab holds, and an off-centre one can slip on the way to the chute.
 | The scenery around the cabinet | `src/content/scenery.js` |
 | Music, claw sounds and the mute button | `src/content/sound.js` |
 | The Christmas look and sound itself | `src/festive/` (see its [README](src/festive/README.md)) |
+| Controller buttons and stick dead zone | `src/gamepad.js` |
 | Cabinet size, claw speed, grip, number of prizes | `src/config.js` |
 
 `src/sim/` holds the rules and physics and has no graphics in it. `src/view/` draws them.

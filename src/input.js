@@ -1,5 +1,7 @@
-// Keyboard and on-screen buttons. `right` and `forward` are -1, 0 or 1 as the
-// player sees them on screen.
+// Keyboard, on-screen buttons and controllers. `right` and `forward` go from
+// -1 to 1 as the player sees them on screen.
+import { createGamepad, describePad } from './gamepad.js';
+
 const KEYS = {
   ArrowUp: 'up', KeyW: 'up',
   ArrowDown: 'down', KeyS: 'down',
@@ -50,10 +52,22 @@ export function createInput({ onDrop, onView }) {
   click('drop', onDrop);
   click('view', onView);
 
+  const help = document.getElementById('help');
+  const keyboardHelp = help.textContent;
+  const pollGamepad = createGamepad({
+    onChange: (pad) => (help.textContent = pad ? describePad(pad) : keyboardHelp),
+  });
+
   return {
+    /** Call once per frame. */
     read() {
       const on = (d) => ([...held.values()].includes(d) ? 1 : 0);
-      return { right: on('right') - on('left'), forward: on('up') - on('down') };
+      const pad = pollGamepad();
+      const clamp = (v) => Math.max(-1, Math.min(1, v));
+      return {
+        right: clamp(on('right') - on('left') + pad.right),
+        forward: clamp(on('up') - on('down') + pad.forward),
+      };
     },
   };
 }
