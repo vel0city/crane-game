@@ -66,6 +66,13 @@ The game fires these on `window`, with the listed fields in `event.detail`:
 
 If `window.craneParty` is set, new drops are ignored while `window.craneParty.canPlay` is false.
 
+## Play online
+
+The single-player game is only static files, so it needs no server of its own. Every push to
+`main` tests it, builds it and publishes it to <https://vel0city.github.io/crane-game/>
+([workflow](.github/workflows/pages.yml)). This needs **Settings > Pages > Source** set to
+**GitHub Actions** once. LAN party mode is not part of that site, because it needs its server.
+
 ## LAN party
 
 One machine runs the server, and everyone else on the same network plays in a browser.
