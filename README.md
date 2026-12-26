@@ -34,13 +34,21 @@ Plug in or pair a controller and press any button to wake it up. The help line a
 then shows its buttons. PlayStation, Switch and most other controllers use the same places as
 the Xbox one. The further you push the stick, the faster the claw moves.
 
-The pink ring shows what is under the claw. Line it up with the middle of a prize:
-a centred grab holds, and an off-centre one can slip on the way to the chute.
+Switch between hard and easy with the button above View, or H:
+
+- **Hard** is the default. A soft light shows roughly where the claw will land. Every grab
+  is randomly strong or weak, and the claw shakes on the way back, so a prize can work itself
+  loose. Prizes worth more points are heavier, swing more and fall sooner.
+- **Easy** shows a pink ring under the claw. A centred grab always holds, and an off-centre
+  one can slip on the way to the chute.
+
+At a LAN party the host picks one for everyone.
 
 ## Change things
 
 | To change | Edit |
 | --- | --- |
+| How hard each mode is | `GRIP` (easy) and `HARD` in `src/config.js` |
 | The trophies | `src/trophies/models.js` ([how they work](src/trophies/README.md)) |
 | Which prizes are in the machine | `src/content/prizes.js` (the format is described at the top) |
 | The scenery around the cabinet | `src/content/scenery.js` |
@@ -64,7 +72,8 @@ The game fires these on `window`, with the listed fields in `event.detail`:
 | `crane:win` | `trophyId`, `trophyName`, `points` | A prize lands in the chute |
 | `crane:attempt` | none | A try is over, win or miss |
 
-If `window.craneParty` is set, new drops are ignored while `window.craneParty.canPlay` is false.
+If `window.craneParty` is set, new drops are ignored while `window.craneParty.canPlay` is false, and
+`window.craneParty.difficulty` (`hard` or `easy`) replaces the player's choice.
 
 ## Play online
 

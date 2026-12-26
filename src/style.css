@@ -65,7 +65,8 @@ button:focus-visible { outline: 3px solid #ffd45e; outline-offset: 2px; }
 #pad [data-move='right'] { grid-area: 2 / 3; }
 #pad [data-move='down'] { grid-area: 3 / 2; }
 #actions { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
-#view { padding: 10px 16px; }
+#view, #difficulty { padding: 10px 16px; }
+#difficulty:disabled { background: #59606e; cursor: default; }
 #drop { width: 108px; height: 108px; border-radius: 50%; background: #c62839; font-size: 22px; }
 #drop:active { background: #e2475a; }
 #drop:disabled { background: #59606e; cursor: default; }

@@ -2,7 +2,7 @@
 // the same in a browser, in Node and in tests. Call step(input) 60 times a
 // second, read `phase`, `claw` and `prizes`, and collect results from `events`.
 import * as THREE from 'three';
-import { CHUTE, CLAW, FLOOR_Y, GRIP, INNER, CABINET, PRIZE_COUNT } from '../config.js';
+import { CHUTE, CLAW, FLOOR_Y, GRIP, HARD, INNER, CABINET, PRIZE_COUNT } from '../config.js';
 import { FINGER_COUNT, FINGER_RADIUS, FINGER_SEGMENTS, HINGE, fingerYaw } from './fingers.js';
 
 export const STEP = 1 / 60;
@@ -29,10 +29,17 @@ function seeded(seed) {
   };
 }
 
+/** How the claw is turned while it swings: its fingers point away from the trolley. */
+export function leanOf({ swingX, swingZ }) {
+  return new THREE.Quaternion().setFromEuler(
+    new THREE.Euler(-swingZ * HARD.tilt, 0, swingX * HARD.tilt));
+}
+
 export class Simulation {
-  constructor(RAPIER, prizeTypes, { seed = 1, count = PRIZE_COUNT } = {}) {
+  constructor(RAPIER, prizeTypes, { seed = 1, count = PRIZE_COUNT, difficulty = 'hard' } = {}) {
     this.R = RAPIER;
     this.prizeTypes = prizeTypes;
+    this.difficulty = difficulty; // 'hard' or 'easy'; change it only while `phase` is 'ready'
     this.random = seeded(seed);
     this.world = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
     this.world.timestep = STEP;
@@ -42,11 +49,14 @@ export class Simulation {
     this.restockTimers = [];
     this.phase = 'ready';
     this.phaseTime = 0;
-    this.held = null; // { prize, joint, slipAfter }
+    this.overChute = 0;
+    this.held = null; // { prize, joint, slipAfter } or, in hard mode, { prize, joint, grip, ... }
     this.claw = {
       x: 0, z: 0, y: CLAW.topY, vx: 0, vz: 0,
+      swingX: 0, swingZ: 0, // how far the claw hangs to the side of its trolley
       angles: new Array(FINGER_COUNT).fill(CLAW.openAngle),
     };
+    this.swing = { vx: 0, vz: 0, oldVx: 0, oldVz: 0, joltIn: 0 };
     this.moving = false;
     this.#buildCabinet();
     this.#buildClaw();
@@ -57,6 +67,7 @@ export class Simulation {
   step({ x = 0, z = 0, drop = false } = {}) {
     this.phaseTime += STEP;
     this.#runPhase(x, z, drop);
+    this.#swingClaw();
     this.#placeClaw();
     this.world.step();
     this.#collectWins();
@@ -106,7 +117,7 @@ export class Simulation {
       if (c.y >= CLAW.topY) this.#setPhase('returning');
     } else if (this.phase === 'returning') {
       this.#checkSlip();
-      if (this.#driveTo(CHUTE.x, CHUTE.z)) {
+      if (this.#driveTo(CHUTE.x, CHUTE.z) && this.#calm()) {
         this.expected = this.held?.prize ?? null;
         this.#letGo();
         this.#setPhase('releasing');
@@ -129,9 +140,50 @@ export class Simulation {
     }
   }
 
+  /** Hard mode: the claw swings on its cable and is shaken on the way back. */
+  #swingClaw() {
+    const c = this.claw;
+    const s = this.swing;
+    const carrying = this.phase === 'lifting' || this.phase === 'returning';
+    const active = this.difficulty === 'hard' && (carrying || this.phase === 'releasing');
+    if (!active) {
+      // Hang straight while the player aims.
+      s.vx = s.vz = 0;
+      c.swingX = approach(c.swingX, 0, 0.3 * STEP);
+      c.swingZ = approach(c.swingZ, 0, 0.3 * STEP);
+    } else {
+      if (this.phase === 'returning' && !this.overChute && (s.joltIn -= STEP) <= 0) {
+        const [soonest, latest] = HARD.joltEvery;
+        s.joltIn = soonest + this.random() * (latest - soonest);
+        const direction = this.random() * Math.PI * 2;
+        const jolt = HARD.jolt * (0.5 + this.random()) * (this.held?.heft ?? 1);
+        s.vx += Math.cos(direction) * jolt;
+        s.vz += Math.sin(direction) * jolt;
+      }
+      const pull = HARD.swingRate ** 2;
+      s.vx += (-pull * c.swingX - HARD.damping * s.vx) * STEP - (c.vx - s.oldVx);
+      s.vz += (-pull * c.swingZ - HARD.damping * s.vz) * STEP - (c.vz - s.oldVz);
+      c.swingX += s.vx * STEP;
+      c.swingZ += s.vz * STEP;
+      const far = Math.hypot(c.swingX, c.swingZ) / HARD.maxSwing;
+      if (far > 1) {
+        c.swingX /= far;
+        c.swingZ /= far;
+      }
+    }
+    s.oldVx = c.vx;
+    s.oldVz = c.vz;
+  }
+
+  /** Over the chute, the claw waits a moment so a swing doesn't fling the prize. */
+  #calm() {
+    return Math.hypot(this.swing.vx, this.swing.vz) < 0.2 || (this.overChute += STEP) > 0.8;
+  }
+
   #setPhase(phase) {
     this.phase = phase;
     this.phaseTime = 0;
+    this.overChute = 0; // seconds spent waiting there
     this.events.push({ type: 'phase', phase });
   }
 
@@ -245,6 +297,15 @@ export class Simulation {
       this.hub, prize.body, true,
     );
     this.#setGroups(prize, HELD_PRIZE);
+    this.events.push({ type: 'grab', trophyId: prize.type.id });
+    if (this.difficulty === 'hard') {
+      const heft = ((prize.type.mass ?? 0.5) / 0.5) ** HARD.heaviness;
+      const luck = HARD.weakest + this.random() * (HARD.strongest - HARD.weakest);
+      const grip = luck * (1 - HARD.offCentre * (offset / GRIP.maxOffset));
+      const anchor = { x: p.x - x, y: p.y - y, z: p.z - z };
+      this.held = { prize, joint, heft, anchor, grip, left: grip, angles: [...this.claw.angles] };
+      return;
+    }
     const { grip = 1 } = prize.type;
     const safeOffset = Math.min(GRIP.safeOffset * grip, GRIP.maxOffset * 0.9);
     const longestHold = Math.max(GRIP.longestHold * grip, GRIP.shortestHold);
@@ -255,7 +316,6 @@ export class Simulation {
       ? Infinity
       : longestHold + (GRIP.shortestHold - longestHold) * looseness;
     this.held = { prize, joint, slipAfter, time: 0 };
-    this.events.push({ type: 'grab', trophyId: prize.type.id });
   }
 
   #touches(finger, prize) {
@@ -274,10 +334,27 @@ export class Simulation {
 
   #checkSlip() {
     if (!this.held) return;
-    this.held.time += STEP;
-    if (this.held.time < this.held.slipAfter) return;
+    if (this.difficulty === 'hard') {
+      if (this.#loosen(this.held) > 0) return;
+    } else {
+      this.held.time += STEP;
+      if (this.held.time < this.held.slipAfter) return;
+    }
     this.events.push({ type: 'slip', trophyId: this.held.prize.type.id });
     this.#letGo();
+  }
+
+  /** Hard mode: wears the grip down, and returns how much of it is left. */
+  #loosen(held) {
+    const { swingX, swingZ } = this.claw;
+    const swing = Math.hypot(swingX, swingZ) / HARD.maxSwing;
+    held.left -= held.heft * (HARD.wear + HARD.swingWear * swing) * STEP;
+    // The prize slides down between the opening fingers, as a warning.
+    const lost = 1 - Math.max(0, held.left / held.grip);
+    const { x, y, z } = held.anchor;
+    held.joint.setAnchor1({ x, y: y - HARD.sink * lost ** 2, z });
+    this.claw.angles = held.angles.map((a) => a + 0.12 * lost ** 2);
+    return held.left;
   }
 
   #letGo() {
@@ -453,7 +530,10 @@ export class Simulation {
   }
 
   #placeClaw(immediately = false) {
-    const { x, y, z, angles } = this.claw;
+    const { y, swingX, swingZ, angles } = this.claw;
+    const x = this.claw.x + swingX;
+    const z = this.claw.z + swingZ;
+    const lean = leanOf(this.claw);
     if (this.phase !== 'closing') this.fingers.forEach((f) => (f.stopped = false));
     const place = (body, position, rotation) => {
       if (immediately) {
@@ -464,12 +544,14 @@ export class Simulation {
         body.setNextKinematicRotation(rotation);
       }
     };
-    place(this.hub, { x, y, z }, { x: 0, y: 0, z: 0, w: 1 });
+    place(this.hub, { x, y, z }, lean);
     this.fingers.forEach((finger, i) => {
       const yaw = new THREE.Quaternion().setFromAxisAngle(UP, finger.yaw);
-      const hinge = new THREE.Vector3(HINGE.r, HINGE.y, 0).applyQuaternion(yaw);
+      const hinge = new THREE.Vector3(HINGE.r, HINGE.y, 0)
+        .applyQuaternion(yaw).applyQuaternion(lean);
       const open = new THREE.Quaternion().setFromAxisAngle(HINGE_AXIS, angles[i]);
-      place(finger.body, { x: x + hinge.x, y: y + hinge.y, z: z + hinge.z }, yaw.multiply(open));
+      place(finger.body, { x: x + hinge.x, y: y + hinge.y, z: z + hinge.z },
+        lean.clone().multiply(yaw).multiply(open));
     });
   }
 }

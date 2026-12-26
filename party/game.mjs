@@ -8,7 +8,7 @@ import { randomBytes } from 'node:crypto';
 const GRAB_MS = 10_000;
 const MAX_PLAYERS = 64;
 
-const DEFAULTS = { mode: 'round', roundSeconds: 180, turnSeconds: 60, attempts: 3, laps: 1 };
+const DEFAULTS = { mode: 'round', difficulty: 'hard', roundSeconds: 180, turnSeconds: 60, attempts: 3, laps: 1 };
 const LIMITS = { roundSeconds: [10, 3600], turnSeconds: [10, 600], attempts: [1, 20], laps: [1, 20] };
 
 export class PartyError extends Error {
@@ -109,6 +109,10 @@ export class Party {
     if (changes.mode !== undefined) {
       if (!['round', 'turns'].includes(changes.mode)) throw new PartyError('mode must be "round" or "turns".');
       next.mode = changes.mode;
+    }
+    if (changes.difficulty !== undefined) {
+      if (!['easy', 'hard'].includes(changes.difficulty)) throw new PartyError('difficulty must be "easy" or "hard".');
+      next.difficulty = changes.difficulty;
     }
     for (const [key, [min, max]] of Object.entries(LIMITS)) {
       if (changes[key] === undefined) continue;

@@ -94,3 +94,13 @@ test('scores survive a restart, and the public view holds no tokens', () => {
   assert.equal(again.phase, 'lobby');
   assert.ok(!JSON.stringify(again.view()).includes(ann.token));
 });
+
+test('the host picks one difficulty for everyone, and it is fixed during a game', () => {
+  const { party } = setup({});
+  assert.equal(party.view().settings.difficulty, 'hard');
+  party.configure({ difficulty: 'easy' });
+  assert.equal(party.view().settings.difficulty, 'easy');
+  assert.throws(() => party.configure({ difficulty: 'nightmare' }));
+  party.start();
+  assert.throws(() => party.configure({ difficulty: 'hard' }));
+});

@@ -4,9 +4,9 @@
 // Each prize is:
 //   id, name             strings
 //   points               score, default 1
-//   mass                 kg, default 0.5
+//   mass                 kg, default 0.5; in hard mode heavy prizes swing more and fall sooner
 //   friction, restitution   optional
-//   grip                 optional, default 1; below 1 needs a better-centred grab
+//   grip                 optional, default 1; easy mode: below 1 needs a better-centred grab
 //   size                 [x, y, z] bounding box, longest side 0.5 to 0.9
 //   colliders            physics shapes, in the same space as the model:
 //     { shape: 'box', half: [x, y, z], pos, rot }

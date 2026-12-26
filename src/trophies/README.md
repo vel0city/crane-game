@@ -8,17 +8,18 @@ shapes and play the win reveal.
 
 | Trophy | Difficulty | Points | Weight |
 | --- | --- | --- | --- |
-| The Cable Management Award | 1 | 100 | 0.6 kg |
+| The Cable Management Award | 1 | 100 | 0.5 kg |
 | Caffeine Blitzen | 2 | 200 | 0.7 kg |
 | The Lag Snail | 2 | 200 | 1.1 kg |
-| Senior Rubber Duck | 3 | 300 | 0.45 kg |
-| Rage Quit Gingerbread | 3 | 300 | 0.3 kg |
-| Blue Screen of Deck the Halls | 3 | 300 | 3.2 kg |
+| Senior Rubber Duck | 3 | 300 | 1.3 kg |
+| Rage Quit Gingerbread | 3 | 300 | 1.4 kg |
+| Blue Screen of Deck the Halls | 3 | 300 | 1.7 kg |
 | The Financed GPU | 4 | 500 | 2.6 kg |
-| The 404 Cup | 5 | 1000 | 2.1 kg |
+| The 404 Cup | 5 | 1000 | 3.8 kg |
 
 `difficulty` sets the points, the rarity and how centred a grab has to be
-(`grip`). Those numbers, and the weights, are first guesses. Search for `GUESS`
+(`grip`, easy mode only). In hard mode the weight decides how fast a prize works
+itself loose, so prizes worth more points weigh more. Those numbers, and the weights, are first guesses. Search for `GUESS`
 to find them.
 
 ## Add one

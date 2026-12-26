@@ -12,6 +12,7 @@ If the game has not been built, players get a stand-in page with a "Grab a troph
 2. The host opens the host address, picks a kind of game, and presses Start. A 10-second countdown lets practice grabs finish.
    - **Timed round:** everyone plays at once, each on their own crane, for 3 minutes.
    - **Turns:** one player at a time, 3 grabs or 60 seconds each. A player who has closed the page is skipped.
+   - **Claw:** hard or easy, the same for everyone, in practice too. It starts as hard.
 3. The highest score wins. "Tonight" adds up all the games.
 
 A trophy that lands up to 10 seconds after time runs out still counts. Scores are saved in `party/data/party.json`. After a restart the scores are back, but a running game has to be started again.
@@ -36,4 +37,4 @@ window.dispatchEvent(new CustomEvent('crane:win', {
 window.dispatchEvent(new CustomEvent('crane:attempt'));
 ```
 
-The game receives `crane:party`, with `{ canPlay }` as `detail`, whenever that changes. The latest value is also in `window.craneParty`. While `canPlay` is false the game ignores new drops, and a drop already in progress finishes. If `window.craneParty` is undefined, no party is running and the game is always playable.
+The game receives `crane:party`, with `{ canPlay, difficulty }` as `detail`, whenever either changes. The latest value is also in `window.craneParty`. While `canPlay` is false the game ignores new drops, and a drop already in progress finishes. `difficulty` is `hard` or `easy`, picked by the host, and replaces the player's own choice. If `window.craneParty` is undefined, no party is running and the game is always playable.
