@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Crane stand-in</title>
+    <style>
+      body { margin: 0; padding: 32px; font: 17px/1.5 system-ui, sans-serif; background: #1d3b30; color: #fff; }
+      main { max-width: 460px; }
+      button { font: inherit; font-weight: 650; padding: 10px 16px; margin: 0 8px 8px 0; border: 0; border-radius: 8px;
+        background: #f2c14e; color: #10231c; cursor: pointer; }
+      button:disabled { opacity: .4; cursor: default; }
+      @media (max-width: 760px) { body { padding-top: 330px; } }
+    </style>
+    <script src="/party/client.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Crane stand-in</h1>
+      <p>This page takes the place of the 3D crane until it is built. The buttons send the same events the game will send.</p>
+      <button id="win">Grab a trophy</button><button id="miss">Miss</button>
+      <p id="can-play"></p>
+    </main>
+    <script>
+      const trophies = [
+        { trophyId: 'rubber-duck', trophyName: 'Golden Rubber Duck', points: 1 },
+        { trophyId: 'lag-lord', trophyName: 'Lord of the Lag', points: 2 },
+        { trophyId: 'cable-knot', trophyName: 'The Eternal Cable Knot', points: 3 },
+      ];
+      const send = (type, detail) => window.dispatchEvent(new CustomEvent(type, { detail }));
+      document.querySelector('#win').onclick = () => {
+        send('crane:win', trophies[Math.floor(Math.random() * trophies.length)]);
+        send('crane:attempt');
+      };
+      document.querySelector('#miss').onclick = () => send('crane:attempt');
+
+      function update() {
+        const canPlay = window.craneParty?.canPlay ?? true;
+        for (const button of document.querySelectorAll('button')) button.disabled = !canPlay;
+        document.querySelector('#can-play').textContent = canPlay ? 'The crane is yours.' : 'The crane is locked right now.';
+      }
+      window.addEventListener('crane:party', update);
+      update();
+    </script>
+  </body>
+</html>

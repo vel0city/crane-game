@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LAN party scoreboard</title>
+    <style>
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      body { margin: 0; min-height: 100vh; background: #10231c; color: #fff; font: 18px/1.4 system-ui, sans-serif; }
+      main { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+      header { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+      h1 { font-size: clamp(28px, 4vw, 48px); line-height: 1.1; margin: 0; overflow-wrap: anywhere; }
+      #time { font-size: clamp(48px, 9vw, 104px); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: #f2c14e; }
+      #join { margin: 10px 0 0; color: #cfe3da; }
+      #join b { color: #fff; }
+      .columns { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; margin-top: 32px; }
+      @media (max-width: 760px) { .columns { grid-template-columns: 1fr; } }
+      table { width: 100%; border-collapse: collapse; font-size: clamp(20px, 2.4vw, 30px); }
+      th { text-align: left; font-size: 16px; font-weight: 500; color: #a9c8bb; }
+      th, td { padding: 8px 10px; border-bottom: 1px solid #ffffff22; }
+      td:first-child { overflow-wrap: anywhere; }
+      .number { text-align: right; font-variant-numeric: tabular-nums; }
+      tr.current td { background: #f2c14e; color: #10231c; }
+      tr.offline td { opacity: .5; }
+      h2 { font-size: 20px; margin: 0 0 8px; }
+      ul { list-style: none; padding: 0; margin: 0; }
+      li { padding: 6px 0; overflow-wrap: anywhere; }
+      #host { margin-top: 40px; padding: 20px; background: #1d3b30; border-radius: 10px; }
+      #host form, #host .buttons { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin-top: 12px; }
+      label { display: grid; gap: 4px; font-size: 15px; }
+      input, select, button { font: inherit; font-size: 16px; padding: 8px 10px; border: 0; border-radius: 6px; }
+      input { width: 110px; }
+      button { font-weight: 650; background: #f2c14e; color: #10231c; cursor: pointer; }
+      button.quiet { background: #ffffff22; color: #fff; }
+      button.small { font-size: 13px; padding: 2px 8px; margin-left: 10px; }
+      #error { color: #ffb4a8; min-height: 1.4em; margin: 10px 0 0; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div><h1 id="status" role="status">Connecting…</h1><p id="join"></p></div>
+        <div id="time" hidden></div>
+      </header>
+      <div class="columns">
+        <table>
+          <thead><tr><th>Player</th><th class="number">This game</th><th class="number">Tonight</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <section><h2>Latest trophies</h2><ul id="wins"></ul></section>
+      </div>
+      <section id="host" hidden>
+        <h2>Host controls</h2>
+        <div class="buttons">
+          <button data-do="start" data-in="lobby finished">Start game</button>
+          <button data-do="stop" data-in="countdown playing">Stop game</button>
+          <button data-do="skip" data-in="turns" class="quiet">Skip this turn</button>
+          <button data-do="lobby" data-in="finished" class="quiet">Back to practice</button>
+          <button id="clear" class="quiet">Remove all players and scores</button>
+        </div>
+        <form>
+          <label>Game <select name="mode"><option value="round">Timed round, all at once</option><option value="turns">Turns, one at a time</option></select></label>
+          <label data-mode="round">Seconds <input name="roundSeconds" type="number" min="10" max="3600" required></label>
+          <label data-mode="turns">Seconds per turn <input name="turnSeconds" type="number" min="10" max="600" required></label>
+          <label data-mode="turns">Grabs per turn <input name="attempts" type="number" min="1" max="20" required></label>
+          <label data-mode="turns">Turns each <input name="laps" type="number" min="1" max="20" required></label>
+        </form>
+        <p id="error" role="alert"></p>
+      </section>
+    </main>
+    <script src="board.js"></script>
+  </body>
+</html>
