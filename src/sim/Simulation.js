@@ -104,7 +104,10 @@ export class Simulation {
       this.#openFingers();
       const lowest = this.#lowestHubY();
       c.y = Math.max(lowest, c.y - CLAW.dropSpeed * STEP);
-      if (c.y <= lowest || this.#hubBlocked()) this.#setPhase('closing');
+      if (c.y <= lowest || this.#hubBlocked()) {
+        this.#rememberAim();
+        this.#setPhase('closing');
+      }
     } else if (this.phase === 'closing') {
       const done = this.#closeFingers();
       if (done || this.phaseTime > 1.2) {
@@ -271,6 +274,15 @@ export class Simulation {
     );
   }
 
+  /** How far each prize is from the middle of the claw, before the fingers centre it. */
+  #rememberAim() {
+    const { x, z } = this.claw;
+    for (const prize of this.prizes) {
+      const p = prize.body.translation();
+      prize.aimedOff = Math.hypot(p.x - x, p.z - z);
+    }
+  }
+
   #tryHold() {
     const { x, y, z } = this.claw;
     let best = null;
@@ -301,7 +313,9 @@ export class Simulation {
     if (this.difficulty === 'hard') {
       const heft = ((prize.type.mass ?? 0.5) / 0.5) ** HARD.heaviness;
       const luck = HARD.weakest + this.random() * (HARD.strongest - HARD.weakest);
-      const grip = luck * (1 - HARD.offCentre * (offset / GRIP.maxOffset));
+      const badness = clamp(
+        (prize.aimedOff - HARD.goodAim) / (HARD.badAim - HARD.goodAim), 0, 1);
+      const grip = luck * (1 - HARD.offCentre * badness);
       const anchor = { x: p.x - x, y: p.y - y, z: p.z - z };
       this.held = { prize, joint, heft, anchor, grip, left: grip, angles: [...this.claw.angles] };
       return;

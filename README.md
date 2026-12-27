@@ -38,7 +38,8 @@ Switch between hard and easy with the button above View, or H:
 
 - **Hard** is the default. A soft light shows roughly where the claw will land. Every grab
   is randomly strong or weak, and the claw shakes on the way back, so a prize can work itself
-  loose. Prizes worth more points are heavier, swing more and fall sooner.
+  loose. A grab aimed at the middle of a prize holds best. Prizes worth more points are
+  heavier, swing more and fall sooner.
 - **Easy** shows a pink ring under the claw. A centred grab always holds, and an off-centre
   one can slip on the way to the chute.
 

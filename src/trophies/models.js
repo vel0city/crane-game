@@ -452,7 +452,7 @@ export const MODELS = [
     id: 'rage-quit-ginger', name: 'Rage Quit Gingerbread',
     tagline: 'It was lag. It was definitely lag.',
     grabTip: 'Flat and wriggly. Aim for the WASD keys.',
-    difficulty: 3, mass: 1.4, friction: 0.7, restitution: 0.05,
+    difficulty: 3, mass: 1.2, friction: 0.7, restitution: 0.05,
     build: rageQuitGinger,
     colliders: [
       cylinder(0.16, 0.038, [0, 0.24, 0], [PI / 2, 0, 0]),
@@ -497,7 +497,7 @@ export const MODELS = [
     id: 'cup-404', name: 'The 404 Cup',
     tagline: 'First place in a tournament nobody can find.',
     grabTip: 'Top-heavy and polished. Good luck.',
-    difficulty: 5, mass: 3.8, friction: 0.2, restitution: 0.1,
+    difficulty: 5, mass: 3.2, friction: 0.2, restitution: 0.1,
     build: cup404,
     colliders: [
       box([0.22, 0.07, 0.168], [0, -0.07, 0]),
