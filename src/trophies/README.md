@@ -12,10 +12,10 @@ shapes and play the win reveal.
 | Caffeine Blitzen | 2 | 200 | 0.7 kg |
 | The Lag Snail | 2 | 200 | 1.1 kg |
 | Senior Rubber Duck | 3 | 300 | 1.3 kg |
-| Rage Quit Gingerbread | 3 | 300 | 1.4 kg |
+| Rage Quit Gingerbread | 3 | 300 | 1.2 kg |
 | Blue Screen of Deck the Halls | 3 | 300 | 1.7 kg |
 | The Financed GPU | 4 | 500 | 2.6 kg |
-| The 404 Cup | 5 | 1000 | 3.8 kg |
+| The 404 Cup | 5 | 1000 | 3.2 kg |
 
 `difficulty` sets the points, the rarity and how centred a grab has to be
 (`grip`, easy mode only). In hard mode the weight decides how fast a prize works

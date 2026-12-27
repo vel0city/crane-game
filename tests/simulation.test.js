@@ -109,22 +109,27 @@ describe('crane game simulation', () => {
     expect(widest('easy')).toBe(0);
   });
 
-  it('hard mode drops valuable prizes more often, whatever the aim', () => {
-    const winRate = (points) => {
+  it('hard mode drops valuable prizes and badly aimed grabs more often', () => {
+    const winRate = (points, off = 0) => {
       const type = PRIZES.find((p) => p.points === points);
       const rounds = 40;
       let wins = 0;
       for (let seed = 1; seed <= rounds; seed++) {
         const sim = new Simulation(RAPIER, [type], { count: 1, seed, difficulty: 'hard' });
-        const events = play(sim, () => sim.prizes[0].body.translation());
+        const events = play(sim, () => {
+          const { x, z } = sim.prizes[0].body.translation();
+          return { x: x + off, z };
+        });
         if (events.some((e) => e.type === 'win')) wins++;
       }
       return wins / rounds;
     };
     const cheap = winRate(100);
     const dear = winRate(1000);
-    console.log(`hard mode, perfect aim: ${cheap} for 100 points, ${dear} for 1000`);
-    expect(cheap).toBeLessThan(1);
+    const careless = winRate(100, 0.3);
+    console.log(`hard mode: ${cheap} for 100 points, ${careless} when 30 cm off, ${dear} for 1000`);
+    expect(cheap).toBeGreaterThan(0.6);
+    expect(cheap).toBeGreaterThan(careless + 0.15);
     expect(cheap).toBeGreaterThan(dear + 0.15);
     expect(dear).toBeGreaterThan(0);
   }, 60000);

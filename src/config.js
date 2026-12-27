@@ -54,15 +54,17 @@ export const GRIP = {
 };
 
 // GUESS: hard mode. Every grab gets a random grip strength, and the grip wears
-// out on the way to the chute: faster for a heavy prize, and much faster while
+// out on the way to the chute (a well-aimed grab starts stronger): faster for a heavy prize, and much faster while
 // the claw is swinging. When it is used up, the prize falls.
 export const HARD = {
-  weakest: 0.15, // grip strength, picked at random between these two
-  strongest: 5.4,
-  offCentre: 0.75, // share of the strength lost by grabbing at the very edge
+  weakest: 1.2, // grip strength, picked at random between these two
+  strongest: 6,
+  goodAim: 0.07, // aiming this close to a prize's middle costs no strength
+  badAim: 0.4, // and this far off costs all of `offCentre`, metres
+  offCentre: 0.8, // share of the strength lost by a badly aimed grab
   wear: 0.3, // strength lost per second just by holding on
   swingWear: 1.1, // and on top of that when swinging as far as `maxSwing`
-  heaviness: 0.55, // 0 makes every prize feel the same, 1 counts its full weight
+  heaviness: 0.35, // 0 makes every prize feel the same, 1 counts its full weight
   jolt: 0.42, // how hard the claw is shaken on the way back, metres per second
   joltEvery: [0.2, 0.55], // seconds between shakes
   swingRate: 8, // how quickly the claw swings back and forth
